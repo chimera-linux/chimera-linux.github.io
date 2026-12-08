@@ -109,28 +109,14 @@ be overridden (Settings and then Java, check `Java Arguments`), other
 internal things (particularly the Vulkan Memory Allocator library) depend
 on GCC `libstdc++.so.6` and this cannot change.
 
-Currently, the only way to address this is to obtain a copy of the library.
-It is not safe to use it for binaries in Chimera in general as it clashes
-with the exception handling by our native C++ libraries, but it works for
-this specific case; note that **this is not supported by us in any way**.
-
-You will need a `musl`-linked copy of the library, a good source is e.g.
-Alpine Linux. You can obtain it any way you like but below is one possible
-way using OCI containers (in this case Podman, any frontend can be used):
+Chimera ships a copy that is built during our GCC package build. This copy
+is not compatible with the system `libc++` and is very unsafe to use in
+most contexts. Fortunately, this is one of the fairly safe contexts where
+nothing should go wrong. You can install it:
 
 ```
-$ mkdir -p ~/.local/share/PrismLauncher/libstdcpp
-$ podman run -it --mount type=bind,source=$HOME/.local/share/PrismLauncher/libstdcpp,target=/mnt alpine:latest
-# apk update
-# apk add libstdc++
-# cp -a /usr/lib/libstdc++.so.6* /mnt
-# exit
+# apk add gcc-stdc++-libs
 ```
-
-Another way is to obtain the `apk` file from Alpine CDN mirror and extract it.
-
-Then append `LD_LIBRARY_PATH=$HOME/.local/share/PrismLauncher/libstdcpp` to
-the wrapper command where you added the `LD_PRELOAD` previously.
 
 You will also need the `libgcc_s.so.1` compatibility library which you can
 install in Chimera:
