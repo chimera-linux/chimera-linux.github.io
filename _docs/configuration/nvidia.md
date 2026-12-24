@@ -34,7 +34,13 @@ default by the driver. Non-default libc versions need a safety override:
 # apk add --virtual musl-safety-override
 ```
 
-The driver itself has its own override due to its experimental tatus:
+Then install the patched libc:
+
+```
+# apk add musl-nvidia
+```
+
+The driver itself has its own override too due to its experimental status:
 
 ```
 # apk add --virtual nvidia-safety-override
